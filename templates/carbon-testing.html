@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbon &amp; Laboratory Analysis — Analytica Global</title>
+<style>
+  :root {
+    --forest: #1d3a2d;
+    --moss: #3f6b49;
+    --sage: #7a9b76;
+    --ochre: #c08a3e;
+    --clay: #a45a3a;
+    --cream: #f7f3ea;
+    --sand: #ece3d2;
+    --ink: #20251f;
+    --muted: #5c6356;
+    --navy: #1c1c52;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--cream); line-height:1.65; overflow-x:hidden; }
+  h1,h2,h3,h4 { font-family:'Georgia','Times New Roman',serif; line-height:1.2; font-weight:600; }
+  a { text-decoration:none; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:1rem 2.5rem; background:rgba(247,243,234,0.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(63,107,73,0.15); transition:padding .3s ease, box-shadow .3s ease; }
+  nav.scrolled { padding:.55rem 2.5rem; box-shadow:0 4px 24px rgba(29,58,45,0.1); }
+  .logo { display:flex; align-items:center; }
+  .nav-links { display:flex; gap:1.7rem; list-style:none; align-items:center; }
+  .nav-links a { position:relative; color:var(--muted); font-size:.9rem; font-weight:500; transition:color .25s; letter-spacing:.02em; }
+  .nav-links a:not(.nav-cta)::after { content:''; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:var(--moss); transition:width .3s ease; border-radius:2px; }
+  .nav-links a:not(.nav-cta):hover::after { width:100%; }
+  .nav-links a:hover { color:var(--moss); }
+  .nav-links a.active { color:var(--moss); font-weight:700; }
+  .nav-links a.active::after { width:100%; }
+  .nav-cta { background:var(--moss); color:var(--cream)!important; padding:.55rem 1.25rem; border-radius:30px; transition:background .25s, transform .2s, box-shadow .25s; }
+  .nav-cta:hover { background:var(--forest); transform:translateY(-2px); box-shadow:0 8px 18px rgba(29,58,45,.25); }
+  .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .burger span { width:26px; height:2.5px; background:var(--forest); border-radius:2px; transition:.3s; }
+
+  /* SUB-HERO */
+  .sub-hero { min-height:45vh; display:flex; align-items:center; position:relative; background:linear-gradient(125deg,#15281f 0%,#1d3a2d 45%,#2c5238 100%); overflow:hidden; }
+  .blob { position:absolute; border-radius:50%; filter:blur(60px); z-index:0; }
+  .blob.b1 { width:380px; height:380px; background:var(--sage); opacity:.3; top:-80px; left:-60px; }
+  .blob.b2 { width:320px; height:320px; background:var(--ochre); opacity:.25; bottom:-90px; right:-40px; }
+  .hero-content { position:relative; z-index:3; max-width:940px; padding:6rem 2.5rem 2rem; color:var(--cream); }
+  .eyebrow { display:inline-block; font-size:.8rem; letter-spacing:.25em; text-transform:uppercase; color:var(--ochre); margin-bottom:1.2rem; font-weight:600; border:1px solid rgba(192,138,62,.4); padding:.4rem 1rem; border-radius:30px; }
+  .sub-hero h1 { font-size:clamp(2rem,4.5vw,3.5rem); margin-bottom:1rem; color:#fff; }
+  .sub-hero p { font-size:clamp(1rem,1.8vw,1.15rem); max-width:680px; color:rgba(247,243,234,.88); }
+
+  /* SECTION BASE */
+  section { padding:5rem 2.5rem; }
+  .container { max-width:1140px; margin:0 auto; }
+  .section-head { max-width:750px; margin-bottom:3.5rem; }
+  .section-head.center { margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head .eyebrow-dark { display:inline-block; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--clay); font-weight:700; margin-bottom:1rem; }
+  .section-head h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); color:var(--forest); margin-bottom:1rem; }
+  .section-head p { font-size:1.05rem; color:var(--muted); }
+  .reveal { opacity:0; transform:translateY(34px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* SECTION 1: CARBON ANALYSIS GRID */
+  #carbon-analysis { background:var(--sand); }
+  .carbon-grid-testing { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem; }
+  .carbon-card { background:#fff; border-radius:20px; overflow:hidden; border:1px solid rgba(63, 107, 73, 0.12); transition:transform .35s ease, box-shadow .35s ease; display:flex; flex-direction:column; }
+  .carbon-card:hover { transform:translateY(-8px); box-shadow:0 20px 44px rgba(29, 58, 45, 0.12); }
+  .carbon-card-img-container { height:220px; overflow:hidden; position:relative; }
+  .carbon-card-img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .carbon-card:hover .carbon-card-img { transform:scale(1.08); }
+  .carbon-card-badge { position:absolute; top:1rem; left:1rem; background:rgba(29, 58, 45, 0.88); color:var(--cream); padding:0.4rem 0.9rem; border-radius:30px; font-size:0.75rem; font-weight:600; backdrop-filter:blur(5px); border:1px solid rgba(247, 243, 234, 0.2); }
+  .carbon-card-body { padding:1.8rem; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .carbon-card-title { font-size:1.3rem; color:var(--forest); margin-bottom:0.7rem; }
+  .carbon-card-text { color:var(--muted); font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem; }
+  .carbon-card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+  .carbon-card-tag { display:inline-block; background:var(--cream); border:1px solid rgba(63, 107, 73, 0.15); color:var(--moss); font-weight:700; font-size:0.72rem; padding:0.35rem 0.8rem; border-radius:30px; text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* SECTION 2: VARIOUS TESTING CAROUSEL */
+  #laboratory-testing { background:var(--cream); }
+  .category-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:0.7rem; margin-bottom:3rem; }
+  .tab-btn { background:#fff; border:1px solid rgba(63, 107, 73, 0.15); color:var(--muted); padding:0.6rem 1.4rem; border-radius:30px; font-family:inherit; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.25s ease; }
+  .tab-btn:hover, .tab-btn.active { background:var(--moss); color:var(--cream); border-color:var(--moss); box-shadow:0 6px 14px rgba(63,107,73,0.15); }
+  
+  .carousel-outer { max-width:1040px; margin:0 auto; position:relative; display:flex; align-items:center; gap:1.2rem; }
+  .carousel-viewport { flex:1; overflow:hidden; border-radius:24px; background:#fff; border:1px solid rgba(63, 107, 73, 0.12); box-shadow:0 15px 40px rgba(29, 58, 45, 0.08); }
+  .carousel-track { display:flex; transition:transform 0.55s cubic-bezier(0.25, 1, 0.5, 1); }
+  .carousel-slide { min-width:100%; display:grid; grid-template-columns:1.05fr 0.95fr; align-items:stretch; }
+  .carousel-slide-img-container { height:480px; position:relative; overflow:hidden; }
+  .carousel-slide-img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+  .carousel-slide:hover .carousel-slide-img { transform:scale(1.03); }
+  .carousel-slide-badge { position:absolute; bottom:1.5rem; left:1.5rem; background:rgba(29, 58, 45, 0.88); color:var(--cream); padding:0.5rem 1.1rem; border-radius:30px; font-size:0.8rem; font-weight:600; backdrop-filter:blur(5px); border:1px solid rgba(247, 243, 234, 0.15); }
+  .carousel-slide-content { padding:3.5rem 3rem; display:flex; flex-direction:column; justify-content:center; background:#fff; }
+  .carousel-slide-category { font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--clay); font-weight:700; margin-bottom:0.8rem; }
+  .carousel-slide-title { font-size:1.75rem; color:var(--forest); margin-bottom:1.2rem; }
+  .carousel-slide-text { color:var(--muted); font-size:0.98rem; line-height:1.65; margin-bottom:1.5rem; }
+  .carousel-slide-data-list { list-style:none; display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1.8rem; }
+  .carousel-slide-data-list li { font-size:0.9rem; color:var(--ink); display:flex; align-items:center; gap:0.6rem; }
+  .carousel-slide-data-list li::before { content:"✓"; color:var(--ochre); font-weight:bold; }
+  .carousel-slide-meta { font-size:0.8rem; color:var(--muted); border-top:1px solid rgba(63, 107, 73, 0.1); padding-top:1.2rem; display:flex; align-items:center; justify-content:space-between; }
+  .carousel-slide-meta strong { color:var(--forest); }
+
+  .carousel-nav { width:48px; height:48px; border-radius:50%; background:#fff; border:1px solid rgba(63, 107, 73, 0.2); color:var(--forest); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.25s ease; box-shadow:0 4px 10px rgba(0,0,0,0.05); z-index:10; }
+  .carousel-nav:hover { background:var(--forest); color:var(--cream); border-color:var(--forest); box-shadow:0 6px 15px rgba(29, 58, 45, 0.2); transform:scale(1.05); }
+  
+  .carousel-dots { display:flex; justify-content:center; gap:0.5rem; margin-top:2rem; }
+  .carousel-dot { width:8px; height:8px; border-radius:50%; background:rgba(63, 107, 73, 0.25); cursor:pointer; transition:all 0.25s ease; }
+  .carousel-dot.active { background:var(--moss); width:24px; border-radius:4px; }
+
+  /* FOOTER */
+  footer { background:var(--forest); color:rgba(247,243,234,.7); padding:3.4rem 2.5rem 2rem; }
+  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:2.5rem; max-width:1140px; margin:0 auto 2rem; }
+  .footer-brand { display:flex; flex-direction:column; gap:.6rem; max-width:280px; }
+  .footer-brand p { font-size:.88rem; color:rgba(247,243,234,.6); }
+  .footer-cols { display:flex; gap:3rem; flex-wrap:wrap; }
+  .footer-col h6 { color:var(--cream); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1rem; font-family:'Segoe UI',sans-serif; }
+  .footer-col a { display:block; color:rgba(247,243,234,.65); font-size:.9rem; margin-bottom:.6rem; transition:color .2s, padding-left .2s; }
+  .footer-col a:hover { color:var(--sage); padding-left:4px; }
+  .news-col { max-width:260px; }
+  .news-col p { font-size:.86rem; color:rgba(247,243,234,.6); margin-bottom:.9rem; }
+  .news-form { display:flex; gap:.5rem; }
+  .news-form input { flex:1; padding:.7rem .9rem; border-radius:10px; border:1px solid rgba(247,243,234,.2); background:rgba(247,243,234,.08); color:var(--cream); font-family:inherit; font-size:.85rem; }
+  .news-form input::placeholder { color:rgba(247,243,234,.45); }
+  .news-form button { background:var(--ochre); color:var(--ink); border:none; padding:0 1rem; border-radius:10px; font-weight:700; cursor:pointer; transition:background .25s; }
+  .news-form button:hover { background:#d49a48; }
+  .footer-bottom { max-width:1140px; margin:0 auto; padding-top:1.6rem; border-top:1px solid rgba(247,243,234,.12); font-size:.82rem; text-align:center; color:rgba(247,243,234,.5); }
+
+  @media (max-width:880px) {
+    .nav-links { position:fixed; top:0; right:-100%; height:100vh; width:78%; max-width:330px; background:var(--cream); flex-direction:column; justify-content:center; gap:1.8rem; transition:right .35s ease; box-shadow:-10px 0 40px rgba(29,58,45,.15); }
+    .nav-links.open { right:0; }
+    .burger { display:flex; z-index:101; }
+    .carousel-slide { grid-template-columns:1fr; }
+    .carousel-slide-img-container { height:260px; }
+    .carousel-slide-content { padding:2.2rem 1.6rem; }
+    .carousel-nav { position:absolute; top:130px; transform:translateY(-50%); width:40px; height:40px; }
+    .carousel-nav.prev { left:10px; }
+    .carousel-nav.next { right:10px; }
+    .carbon-grid-testing { grid-template-columns:1fr; }
+    section { padding:4rem 1.5rem; }
+    nav { padding:1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA" style="height:46px;width:auto;display:block">
+      <defs><linearGradient id="anaArrowNav" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#9b6dfb"/><stop offset="1" stop-color="#6526c9"/></linearGradient></defs>
+      <g fill="none" stroke="#1c1c52" stroke-width="6">
+        <ellipse cx="596" cy="50" rx="46" ry="17"/>
+        <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)"/>
+        <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)"/>
+      </g>
+      <circle cx="596" cy="50" r="12" fill="#1c1c52"/>
+      <g fill="#1c1c52">
+        <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z"/>
+        <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z"/>
+        <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z"/>
+        <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z"/>
+        <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z"/>
+        <path d="M580,110 L612,110 L612,230 L580,230 Z"/>
+        <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z"/>
+        <path fill-rule="evenodd" d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z"/>
+      </g>
+      <path fill="url(#anaArrowNav)" fill-rule="evenodd" d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z"/>
+    </svg>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/#solutions" onclick="closeMenu()">Solutions</a></li>
+    <li><a href="/#carbon" onclick="closeMenu()">Carbon Services</a></li>
+    <li><a href="/#testing" onclick="closeMenu()">Testing</a></li>
+    <li><a href="/carbon-testing" class="active" onclick="closeMenu()">Lab Testing</a></li>
+    <li><a href="/#vautic" onclick="closeMenu()">VAUTIC</a></li>
+    <li><a href="/#team" onclick="closeMenu()">Team</a></li>
+    <li><a href="/#contact" class="nav-cta" onclick="closeMenu()">Get in Touch</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- SUB-HERO -->
+<header class="sub-hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Lab Science &amp; Verification</span>
+    <h1>Carbon &amp; Laboratory Testing Portal</h1>
+    <p>Scientific rigor, advanced methodologies, and accredited testing infrastructure to validate carbon claims, ensure product compliance, and support sustainable soil management.</p>
+  </div>
+</header>
+
+<!-- SECTION 1: PURELY CARBON-BASED -->
+<section id="carbon-analysis">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow-dark">Section 1</span>
+      <h2>Carbon Sequestration &amp; Organic Infrastructure</h2>
+      <p>Laboratory methodologies specifically designed to verify soil organic carbon, biodegradation pathways, and organic molecular compositions for climate-tech applications.</p>
+    </div>
+    
+    <div class="carbon-grid-testing">
+      <!-- Card 1: CHNO Elemental Analysis -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/CHNO analysis.jpeg" alt="CHNO analysis">
+          <span class="carbon-card-badge">Carbon Content</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">CHNO Elemental Analysis</h3>
+          <p class="carbon-card-text">We provide precise Carbon, Hydrogen, Nitrogen, and Oxygen (CHNO) testing to determine total carbon concentrations in biochar, soil amendments, and organic materials. This elemental composition analysis is critical for validating the durability, quality, and permanence of carbon offsets.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Organic Chemistry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Soil Microbiome Profiling -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/soil microbiome profiling.jpeg" alt="Soil microbiome profiling">
+          <span class="carbon-card-badge">Soil Health</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">Soil Microbiome Profiling</h3>
+          <p class="carbon-card-text">Advanced biological mapping of soil microbes to evaluate biomass, bacterial-to-fungal ratios, and microbial community structures. Monitoring the soil microbiome is central to assessing long-term soil organic carbon (SOC) buildup and ecosystem health for regenerative agricultural projects.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Soil Biology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Biodegradation Studies -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/biodegradation studies test.jpeg" alt="Biodegradation studies test">
+          <span class="carbon-card-badge">Permanence</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">Biodegradation &amp; Degradability</h3>
+          <p class="carbon-card-text">We test products and agricultural inputs for biodegradability to assess environmental impact and sustainability. Our services help companies meet eco-label requirements and promote greener solutions. We analyze carbon mineralization rates to verify how materials break down and cycle carbon.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Biodegradability</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Organic Composition Analysis -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/protein,fiber,carbohydrate,fat,ash analysis.jpeg" alt="Protein fiber carbohydrate fat ash analysis">
+          <span class="carbon-card-badge">Feedstock Quality</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">Organic Proximate Analysis</h3>
+          <p class="carbon-card-text">Detailed analysis verifying industrial and feedstock composition: proteins, crude fibers, carbohydrates, fats, and ash. This testing helps characterize agricultural residues, biomass feedstocks, and organic bioproducts prior to pyrolysis or processing.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Industrial QC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Biofertilizer Assays -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/biofertilizer and biopesticides test.jpeg" alt="Biofertilizer and biopesticides test">
+          <span class="carbon-card-badge">Soil Enhancement</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">Biofertilizer &amp; Biologicals Testing</h3>
+          <p class="carbon-card-text">Our biofertilizer testing assesses microbial viability, nutrient content, and effectiveness in enhancing soil fertility. We help manufacturers validate product performance for sustainable agriculture, ensuring that microbial additions actively promote crop uptake and soil carbon storage.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Agri-tech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Industrial Fermentation Techniques -->
+      <div class="carbon-card reveal">
+        <div class="carbon-card-img-container">
+          <img class="carbon-card-img" src="/static/images/fermentation techniques.jpeg" alt="Fermentation techniques">
+          <span class="carbon-card-badge">Carbon Conversion</span>
+        </div>
+        <div class="carbon-card-body">
+          <h3 class="carbon-card-title">Fermentation of Industrial Microbes</h3>
+          <p class="carbon-card-text">Our fermentation testing ensures microbial strains perform optimally in industrial processes. We analyze growth, yield, and product quality to support biotechnology and pharmaceutical applications, tracking carbon substrate consumption and metabolite yield.</p>
+          <div class="carbon-card-footer">
+            <span class="carbon-card-tag">Biotechnology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: VARIOUS LABORATORY TESTING -->
+<section id="laboratory-testing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow-dark">Section 2</span>
+      <h2>Various Laboratory Testing &amp; Analysis</h2>
+      <p>Explore our complete environmental, safety, chemical, and biological testing capabilities. Use the filters below to browse our services interactively.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs reveal">
+      <button class="tab-btn active" onclick="filterCategory('all')">All Testing Services</button>
+      <button class="tab-btn" onclick="filterCategory('food-water')">Food &amp; Water</button>
+      <button class="tab-btn" onclick="filterCategory('ecotoxicology')">Ecotoxicology</button>
+      <button class="tab-btn" onclick="filterCategory('cosmetics-probiotics')">Cosmetics &amp; Probiotics</button>
+      <button class="tab-btn" onclick="filterCategory('molecular')">Molecular &amp; Analytical</button>
+      <button class="tab-btn" onclick="filterCategory('industrial')">Industrial &amp; Environmental</button>
+    </div>
+
+    <!-- Interactive Carousel Layout -->
+    <div class="carousel-outer reveal">
+      <button class="carousel-nav prev" onclick="navigateCarousel(-1)">&#10094;</button>
+      
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slides will be rendered dynamically by JavaScript -->
+        </div>
+      </div>
+
+      <button class="carousel-nav next" onclick="navigateCarousel(1)">&#10095;</button>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots">
+      <!-- Dots will be rendered dynamically by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA" style="height:44px;width:auto;display:block">
+          <defs><linearGradient id="anaArrowFoot" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <g fill="none" stroke="#f7f3ea" stroke-width="6">
+            <ellipse cx="596" cy="50" rx="46" ry="17"/>
+            <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)"/>
+            <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)"/>
+          </g>
+          <circle cx="596" cy="50" r="12" fill="#f7f3ea"/>
+          <g fill="#f7f3ea">
+            <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z"/>
+            <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z"/>
+            <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z"/>
+            <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z"/>
+            <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z"/>
+            <path d="M580,110 L612,110 L612,230 L580,230 Z"/>
+            <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z"/>
+            <path fill-rule="evenodd" d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z"/>
+          </g>
+          <path fill="url(#anaArrowFoot)" fill-rule="evenodd" d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z"/>
+        </svg>
+      </div>
+      <p>Carbon infrastructure for rural India — measurable, verifiable, community-rooted.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h6>Solutions</h6>
+        <a href="/#solutions">Carbon Credit Buyers</a><a href="/#solutions">Project Partners</a><a href="/#testing">Overview Testing</a><a href="/carbon-testing">Lab &amp; Testing Portal</a><a href="/#vautic">VAUTIC Platform</a></div>
+      <div class="footer-col"><h6>Company</h6>
+        <a href="/#about">About</a><a href="/#why">Why AGPL</a><a href="/#team">Team</a><a href="/#contact">Contact</a></div>
+      <div class="footer-col news-col"><h6>Newsletter</h6>
+        <p>Field notes, project updates and carbon market insights from Northeast India.</p>
+        <div class="news-form"><input type="email" placeholder="Your email" id="newsEmail"><button onclick="subscribe()">Join</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Analytica Global Pvt. Ltd. (AGPL). All rights reserved. · Assam, Northeast India</div>
+</footer>
+
+<script>
+  // Navbar toggle & scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+  function closeMenu(){ document.getElementById('navLinks').classList.remove('open'); }
+
+  // IntersectionObserver for reveal effects
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e)=>{
+      if(e.isIntersecting){
+        const sibs = Array.from(e.target.parentElement.children).filter(c=>c.classList.contains('reveal'));
+        const idx = sibs.indexOf(e.target);
+        e.target.style.transitionDelay = (idx>=0 ? idx*0.08 : 0) + 's';
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  function subscribe(){ const v=document.getElementById('newsEmail'); if(v.value){ v.value=''; v.placeholder='Subscribed ✓'; } }
+
+  // Section 2 Carousel Data (All remaining 22 testing images)
+  const slidesData = [
+    {
+      title: "Food Microbiology Testing",
+      category: "food-water",
+      categoryDisplay: "Food & Water Quality",
+      image: "/static/images/food microbiology testing.jpeg",
+      text: "We provide comprehensive testing of food samples to ensure safety, purity, and compliance with regulatory standards. Our analyses detect foodborne contaminants, pathogenic bacteria, and chemical residues to safeguard consumer health.",
+      badge: "Food Safety",
+      dataPoints: ["Pathogen screening (Salmonella, Listeria)", "Total microbial load quantification", "Spoilage organism tracking", "FSSAI compliance standards"],
+      standards: "ISO 17025 Compliant"
+    },
+    {
+      title: "MPN Water Quality Testing",
+      category: "food-water",
+      categoryDisplay: "Food & Water Quality",
+      image: "/static/images/MPN water quality testing.jpeg",
+      text: "The Most Probable Number (MPN) technique evaluates coliform levels in drinking, environmental, and agricultural waters. Accurate MPN counts are crucial for confirming safety, assessing contamination, and validating water purification processes.",
+      badge: "Coliform Assay",
+      dataPoints: ["Total Coliform index count", "E. coli specific identification", "Fecal Streptococci evaluation", "Potability and irrigation safety"],
+      standards: "IS 1622 Water Standard"
+    },
+    {
+      title: "Membrane Filtration Testing",
+      category: "food-water",
+      categoryDisplay: "Food & Water Quality",
+      image: "/static/images/membrane filtration (microbial) testing.jpeg",
+      text: "Membrane filtration allows efficient detection and isolation of low-concentration microbial contaminants from large liquid volumes. This methodology is critical for high-purity water systems, chemical formulations, and environmental compliance.",
+      badge: "Filtration Method",
+      dataPoints: ["Yeast and mold isolation", "Pseudomonas aeruginosa screening", "Physico-chemical filtration", "Effluent water monitoring"],
+      standards: "APHA Standard Methods"
+    },
+    {
+      title: "Total Plate Count Testing",
+      category: "food-water",
+      categoryDisplay: "Food & Water Quality",
+      image: "/static/images/total plate counting testing.jpeg",
+      text: "Total Plate Count (TPC) provides the overall concentration of viable bacterial cells in a sample. It serves as a general index of hygiene, raw material quality, and formulation stability in cosmetics, food, and bioproducts.",
+      badge: "Sanitation Index",
+      dataPoints: ["Aerobic mesophilic bacteria", "Colony forming units (CFU/g)", "Process control audit standard", "Microbial load baselining"],
+      standards: "FDA Bacteriological Manual"
+    },
+    {
+      title: "Aquatic Toxicity Testing",
+      category: "ecotoxicology",
+      categoryDisplay: "Ecotoxicology",
+      image: "/static/images/aquatic toxicity test.jpeg",
+      text: "Aquatic toxicity testing evaluates the direct impact of chemicals, bio-formulations, and sewage effluents on aquatic organisms. This testing is required to prove that environmental discharges and climate interventions prevent eco-damage.",
+      badge: "Ecological Safety",
+      dataPoints: ["Daphnia magna immobilization test", "Algal growth inhibition assays", "Acute chemical compound checks", "Regulatory ecotox compliance"],
+      standards: "OECD 202 Guidelines"
+    },
+    {
+      title: "Fish Toxicity Testing",
+      category: "ecotoxicology",
+      categoryDisplay: "Ecotoxicology",
+      image: "/static/images/fish toxicity testing.jpeg",
+      text: "Specific assays analyzing acute toxicity levels of industrial waste and chemicals using fish models. This monitors impact on the aquatic food chain and ensures discharge safety into native water bodies.",
+      badge: "River Bio-monitoring",
+      dataPoints: ["LC50 values determination", "Behavioral response tracking", "Bioaccumulation evaluations", "ETP output safety clearance"],
+      standards: "OECD 203 Guidelines"
+    },
+    {
+      title: "Earthworm Toxicity Testing",
+      category: "ecotoxicology",
+      categoryDisplay: "Ecotoxicology",
+      image: "/static/images/earthworm testing.jpeg",
+      text: "We assess the effects of substances and soil amendments on earthworms and terrestrial soil organisms. This testing confirms that agrochemical residues or carbon biochar additions remain safe for critical soil fauna.",
+      badge: "Soil Fauna Safety",
+      dataPoints: ["Eisenia fetida acute toxicity", "Artificial soil substrate tests", "Bioaccumulation profiling", "Regenerative material checks"],
+      standards: "OECD 207 Soil Standard"
+    },
+    {
+      title: "Bee Toxicity Testing",
+      category: "ecotoxicology",
+      categoryDisplay: "Ecotoxicology",
+      image: "/static/images/bee toxicity testing.jpeg",
+      text: "Our non-target organism testing evaluates the hazard levels of biopesticides and chemical agents on pollinators. Ensuring pollinator survival is central to maintaining biodiversity and securing crop yields.",
+      badge: "Pollinator Protection",
+      dataPoints: ["Apis mellifera contact toxicity", "Oral toxicity assessments", "Sub-lethal behavior tracking", "Biopesticide environmental safety"],
+      standards: "OECD 213 & 214 Standards"
+    },
+    {
+      title: "Cosmetic Microbiome Testing",
+      category: "cosmetics-probiotics",
+      categoryDisplay: "Cosmetics & Probiotics",
+      image: "/static/images/cosmetic microbiome testing.jpeg",
+      text: "Our cosmetic safety testing evaluates products for skin compatibility, toxicity, and microbiological safety. We help brands ensure formulations prevent contamination, remain stable, and meet global regulations.",
+      badge: "Microbiome Friendly",
+      dataPoints: ["Preservative efficacy testing (PET)", "Skin microbiome safety screening", "Pathogenic contamination audit", "Shelf-life microbial count"],
+      standards: "ISO 11930 Standards"
+    },
+    {
+      title: "Probiotics Viability Testing",
+      category: "cosmetics-probiotics",
+      categoryDisplay: "Cosmetics & Probiotics",
+      image: "/static/images/Probiotics testing.jpeg",
+      text: "We test probiotic formulations for viability, potency, and stability. This verifies that live microorganisms survive in active concentrations throughout their lifecycle, delivering promised health benefits to consumers.",
+      badge: "Lactobacillus Count",
+      dataPoints: ["CFU/g viability quantification", "Gastric acid resistance simulation", "Strains identification validation", "Potency retention reviews"],
+      standards: "WHO/FAO Guidelines"
+    },
+    {
+      title: "Prebiotic Probiotic Index Testing",
+      category: "cosmetics-probiotics",
+      categoryDisplay: "Cosmetics & Probiotics",
+      image: "/static/images/Prebiotic Probiotic index testing.jpeg",
+      text: "Evaluation of prebiotic-probiotic combinations to establish efficacy indices. We verify that specific prebiotics successfully feed and stimulate growth of beneficial probiotic strains, optimizing product performance.",
+      badge: "Synbiotic Efficacy",
+      dataPoints: ["Symbiotic growth enhancement assays", "Short-chain fatty acids (SCFA) profiling", "Microbial antagonism testing", "Stability index profiling"],
+      standards: "Scientific Validation"
+    },
+    {
+      title: "Household Cleaners & Disinfectants",
+      category: "cosmetics-probiotics",
+      categoryDisplay: "Cosmetics & Probiotics",
+      image: "/static/images/household cleaners & disinfectants testing.jpeg",
+      text: "We test household cleaning agents and disinfectants for efficacy, toxicity, and environmental impact. This ensures products effectively destroy targeted pathogens while remaining safe for human use.",
+      badge: "Antimicrobial Efficacy",
+      dataPoints: ["Kill-time microbial kinetics", "Carrier test for hard surface efficacy", "Eco-friendly toxicity evaluation", "Microbicidal action screening"],
+      standards: "EN 1276 & ASTM Standards"
+    },
+    {
+      title: "PCR Molecular Assays",
+      category: "molecular",
+      categoryDisplay: "Molecular & Analytical",
+      image: "/static/images/PCR testing.jpeg",
+      text: "Polymerase Chain Reaction (PCR) provides highly sensitive, rapid detection of targeted genetic sequences. This molecular tool identifies plant pathogens, specific soil microbes, and GMO components with total precision.",
+      badge: "DNA Amplification",
+      dataPoints: ["Pathogen genetic signature check", "Microbial species-level identification", "GMO composition screening", "Bio-fertilizer strain check"],
+      standards: "Molecular Diagnostics"
+    },
+    {
+      title: "PCR & ELISA Verification",
+      category: "molecular",
+      categoryDisplay: "Molecular & Analytical",
+      image: "/static/images/PCR and ELIZA testing.jpeg",
+      text: "Combined molecular (PCR) and serological (ELISA) assays to cross-verify the presence of plant viruses, pesticide residues, allergens, or targeted proteins. This dual verification maximizes diagnosis accuracy.",
+      badge: "Dual Verification",
+      dataPoints: ["ELISA protein/antigen quantification", "Viral load qPCR tracking", "Agricultural allergen profiles", "Food contamination validation"],
+      standards: "AOAC Standard Methods"
+    },
+    {
+      title: "Antibiotic Sensitivity Testing",
+      category: "molecular",
+      categoryDisplay: "Molecular & Analytical",
+      image: "/static/images/antibiotic sensitivity test.jpeg",
+      text: "Determines the susceptibility of bacterial isolates to various antimicrobial agents. Essential for clinical diagnostic support, livestock health, and tracking antibiotic-resistant strains in environmental samples.",
+      badge: "Resistance Profiling",
+      dataPoints: ["Disk diffusion susceptibility assays", "MIC value classification", "Resistance gene detection", "Sanitation protocol checks"],
+      standards: "CLSI Guidelines"
+    },
+    {
+      title: "Nanoparticle Synthesis Testing",
+      category: "molecular",
+      categoryDisplay: "Molecular & Analytical",
+      image: "/static/images/nanoparticle synthesis testing.jpeg",
+      text: "Characterization and safety evaluation of green-synthesized nanoparticles. We evaluate nanoparticle size distribution, stability, and anti-pathogen activity for agricultural and biomedical applications.",
+      badge: "Nanotechnology",
+      dataPoints: ["UV-Vis spectroscopy peaks", "Microbiological compatibility", "Antimicrobial surface assays", "Toxicity profiling"],
+      standards: "Green Synthesis QC"
+    },
+    {
+      title: "Sewage & Effluent (ETP) Testing",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/sewage analysis test.jpeg",
+      text: "We conduct sewage and effluent testing to evaluate treatment efficiency, pollutant levels, and regulatory compliance. This helps industries minimize environmental impact and meet discharge standards.",
+      badge: "ETP Compliance",
+      dataPoints: ["BOD, COD and TSS levels", "Heavy metals trace detection", "Physico-chemical audits", "Northeast pollution limits compliance"],
+      standards: "CPCB Indian Standards"
+    },
+    {
+      title: "Seed Germination Testing",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/seed germination testing.jpeg",
+      text: "Assessing seed viability, germination rates, and root/shoot development parameters. We test seed treatments, bio-inoculants, and soil carbon enrichments for their direct influence on early plant vigor.",
+      badge: "Crop Germination",
+      dataPoints: ["Vigor index calculations", "Emergence percentage tracks", "Phytotoxicity safety reviews", "Feedstock crop validation"],
+      standards: "ISTA Seed Rules"
+    },
+    {
+      title: "Shelf Life Testing",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/shelf life testing.jpeg",
+      text: "Studies the stability of food products, biological formulations, and agrochemicals over time. We determine degradation curves and estimate commercial shelf-life under various temperature and humidity conditions.",
+      badge: "Stability Studies",
+      dataPoints: ["Real-time and accelerated testing", "Active ingredient recovery", "Microbial growth monitoring", "Packaging integrity checks"],
+      standards: "ICH Guidelines"
+    },
+    {
+      title: "Essential Oil Analysis",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/essential oi extraction and testing.jpeg",
+      text: "Extraction, purity verification, and chemical profiling of native essential oils. Our laboratory ensures premium quality and detects adulteration in high-value plant extracts from Northeast India.",
+      badge: "Purity Check",
+      dataPoints: ["Refractive index and density", "GC-MS active profile (out-sourced)", "Adulterant detection screening", "Microbial safety profile"],
+      standards: "ISO Essential Oil Standard"
+    },
+    {
+      title: "MIC & MBS Testing",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/MIC, MBS testing.jpeg",
+      text: "Minimum Inhibitory Concentration (MIC) and microbiological safety testing determine the lowest concentration of an active compound needed to inhibit bacterial growth, ensuring safety and efficiency.",
+      badge: "Concentration Limit",
+      dataPoints: ["Microdilution inhibitory assays", "Minimum bactericidal limit (MBC)", "Agrochemical active audits", "Preservative potency check"],
+      standards: "Clinical CLSI Standards"
+    },
+    {
+      title: "Endotoxin LAL Testing",
+      category: "industrial",
+      categoryDisplay: "Industrial & Environmental",
+      image: "/static/images/endotoxin LAL test.jpeg",
+      text: "Limulus Amebocyte Lysate (LAL) assays detect and quantify bacterial endotoxins (pyrogens). Essential for biotechnology products, pharmaceutical inputs, and medical device bio-compatibility audits.",
+      badge: "Pyrogen Check",
+      dataPoints: ["Gel clot qualitative screening", "Chromogenic kinetic assays", "Purity validation controls", "Biological product safety"],
+      standards: "USP pharmacopeia"
+    }
+  ];
+
+  let currentCategory = 'all';
+  let filteredSlides = [...slidesData];
+  let currentSlide = 0;
+
+  // Render slides and dots based on filter
+  function renderSlides() {
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    
+    // Clear
+    track.innerHTML = '';
+    dotsContainer.innerHTML = '';
+
+    if (filteredSlides.length === 0) {
+      track.innerHTML = `<div style="padding: 3rem; text-align: center; width: 100%; color: var(--muted);">No testing services found in this category.</div>`;
+      return;
+    }
+
+    filteredSlides.forEach((slide, idx) => {
+      // Build data points list items
+      const dataListItems = slide.dataPoints.map(point => `<li>${point}</li>`).join('');
+
+      // Build slide HTML
+      const slideHTML = `
+        <div class="carousel-slide">
+          <div class="carousel-slide-img-container">
+            <img class="carousel-slide-img" src="${slide.image}" alt="${slide.title}">
+            <span class="carousel-slide-badge">${slide.badge}</span>
+          </div>
+          <div class="carousel-slide-content">
+            <span class="carousel-slide-category">${slide.categoryDisplay}</span>
+            <h3 class="carousel-slide-title">${slide.title}</h3>
+            <p class="carousel-slide-text">${slide.text}</p>
+            <ul class="carousel-slide-data-list">
+              ${dataListItems}
+            </ul>
+            <div class="carousel-slide-meta">
+              <span>Standard: <strong>${slide.standards}</strong></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--moss)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            </div>
+          </div>
+        </div>
+      `;
+      track.insertAdjacentHTML('beforeend', slideHTML);
+
+      // Build dot
+      const dotHTML = `<span class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="jumpToSlide(${idx})"></span>`;
+      dotsContainer.insertAdjacentHTML('beforeend', dotHTML);
+    });
+
+    currentSlide = 0;
+    updateTrackPosition();
+  }
+
+  // Handle slide track translation
+  function updateTrackPosition() {
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    // Update active dot
+    dots.forEach((dot, idx) => {
+      if (idx === currentSlide) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  // Navigate left / right
+  function navigateCarousel(direction) {
+    if (filteredSlides.length <= 1) return;
+    
+    currentSlide += direction;
+    if (currentSlide < 0) {
+      currentSlide = filteredSlides.length - 1; // loop to end
+    } else if (currentSlide >= filteredSlides.length) {
+      currentSlide = 0; // loop to start
+    }
+    updateTrackPosition();
+  }
+
+  // Jump to specific slide (dot click)
+  function jumpToSlide(index) {
+    currentSlide = index;
+    updateTrackPosition();
+  }
+
+  // Filter slides by category tab
+  function filterCategory(category) {
+    currentCategory = category;
+    
+    // Update active tab styling
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+      const clickAttr = tab.getAttribute('onclick');
+      if (clickAttr && clickAttr.includes(`'${category}'`)) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
+    });
+
+    // Filter data
+    if (category === 'all') {
+      filteredSlides = [...slidesData];
+    } else {
+      filteredSlides = slidesData.filter(slide => slide.category === category);
+    }
+
+    renderSlides();
+  }
+
+  // Initialize carousel on load
+  window.addEventListener('DOMContentLoaded', () => {
+    filterCategory('all');
+  });
+</script>
+</body>
+</html>
