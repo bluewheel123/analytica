@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing — Analytica Global</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .testing-cta-container {
+    text-align: center;
+    margin-top: 3.5rem;
+  }
+  .btn-explore-lab {
+    display: inline-block;
+    background: var(--moss);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    border-radius: 32px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 24px rgba(63, 107, 73, 0.25);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-explore-lab:hover {
+    background: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(29, 58, 45, 0.4);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA" style="height:46px;width:auto;display:block">
+      <defs><linearGradient id="anaArrowNav" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#9b6dfb"/><stop offset="1" stop-color="#6526c9"/></linearGradient></defs>
+      <g fill="none" stroke="#1c1c52" stroke-width="6">
+        <ellipse cx="596" cy="50" rx="46" ry="17"/>
+        <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)"/>
+        <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)"/>
+      </g>
+      <circle cx="596" cy="50" r="12" fill="#1c1c52"/>
+      <g fill="#1c1c52">
+        <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z"/>
+        <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z"/>
+        <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z"/>
+        <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z"/>
+        <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z"/>
+        <path d="M580,110 L612,110 L612,230 L580,230 Z"/>
+        <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z"/>
+        <path fill-rule="evenodd" d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z"/>
+      </g>
+      <path fill="url(#anaArrowNav)" fill-rule="evenodd" d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z"/>
+    </svg>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/" onclick="closeMenu()">Home</a></li>
+    <li><a href="/solutions" onclick="closeMenu()">Solutions</a></li>
+    <li><a href="/carbon-services" onclick="closeMenu()">Carbon Services</a></li>
+    <li><a href="/testing" class="active" onclick="closeMenu()">Testing</a></li>
+    <li><a href="/carbon-testing" onclick="closeMenu()">Lab Testing</a></li>
+    <li><a href="/vautic" onclick="closeMenu()">VAUTIC</a></li>
+    <li><a href="/team" onclick="closeMenu()">Team</a></li>
+    <li><a href="/#contact" class="nav-cta" onclick="closeMenu()">Get in Touch</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- SUB-HERO -->
+<header class="sub-hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Accredited Analysis</span>
+    <h1>Environmental Testing Services</h1>
+    <p>Scientific rigor, advanced methodologies, and accredited testing infrastructure to validate carbon claims, ensure product compliance, and support sustainable soil management.</p>
+  </div>
+</header>
+
+<!-- TESTING -->
+<section id="testing">
+  <div class="container">
+    <div class="section-head reveal center">
+      <span class="eyebrow-dark">Testing Services</span>
+      <h2>Laboratory science that backs every claim.</h2>
+      <p>Analytical testing across environmental and agricultural matrices — supporting carbon project integrity, regulatory compliance, and informed land management.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal"><div class="tnum">01</div><div class="ticon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 18h18M5 18c0-4 3-6 7-6s7 2 7 6M8 12V8M12 12V6M16 12V9"/></svg></div><h4>Soil Testing</h4><p>Organic carbon, NPK, pH, bulk density, micronutrients and soil health indices for agronomy and carbon baselining.</p></div>
+      <div class="test-card reveal"><div class="tnum">02</div><div class="ticon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 2s6 7 6 12a6 6 0 01-12 0c0-5 6-12 6-12z"/></svg></div><h4>Water Testing</h4><p>Potability, irrigation suitability, heavy metals, BOD/COD and physico-chemical parameters to recognized standards.</p></div>
+      <div class="test-card reveal"><div class="tnum">03</div><div class="ticon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.5"/><circle cx="14" cy="13" r="1.5"/><circle cx="11" cy="15" r="1"/></svg></div><h4>Microbiology</h4><p>Microbial load, soil biology, pathogen screening and biochar quality assays led by in-house microbiology expertise.</p></div>
+      <div class="test-card reveal"><div class="tnum">04</div><div class="ticon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M9 2h6M10 2v5l-4 8a2 2 0 002 3h8a2 2 0 002-3l-4-8V2"/><path d="M8 16l8 0"/></svg></div><h4>Toxicology</h4><p>Residue, contaminant and pollutant analysis for environmental safety, due diligence and compliance reporting.</p></div>
+    </div>
+    
+    <div class="testing-cta-container reveal">
+      <a href="/carbon-testing" class="btn-explore-lab">Explore Detailed Laboratory Portal →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA" style="height:44px;width:auto;display:block">
+          <defs><linearGradient id="anaArrowFoot" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <g fill="none" stroke="#f7f3ea" stroke-width="6">
+            <ellipse cx="596" cy="50" rx="46" ry="17"/>
+            <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)"/>
+            <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)"/>
+          </g>
+          <circle cx="596" cy="50" r="12" fill="#f7f3ea"/>
+          <g fill="#f7f3ea">
+            <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z"/>
+            <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z"/>
+            <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z"/>
+            <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z"/>
+            <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z"/>
+            <path d="M580,110 L612,110 L612,230 L580,230 Z"/>
+            <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z"/>
+            <path fill-rule="evenodd" d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z"/>
+          </g>
+          <path fill="url(#anaArrowFoot)" fill-rule="evenodd" d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z"/>
+        </svg>
+      </div>
+      <p>Carbon infrastructure for rural India — measurable, verifiable, community-rooted.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h6>Solutions</h6>
+        <a href="/solutions">Carbon Credit Buyers</a><a href="/solutions">Project Partners</a><a href="/testing">Overview Testing</a><a href="/carbon-testing">Lab &amp; Testing Portal</a><a href="/vautic">VAUTIC Platform</a></div>
+      <div class="footer-col"><h6>Company</h6>
+        <a href="/#about">About</a><a href="/#why">Why AGPL</a><a href="/team">Team</a><a href="/#contact">Contact</a></div>
+      <div class="footer-col news-col"><h6>Newsletter</h6>
+        <p>Field notes, project updates and carbon market insights from Northeast India.</p>
+        <div class="news-form"><input type="email" placeholder="Your email" id="newsEmail"><button onclick="subscribe()">Join</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Analytica Global Pvt. Ltd. (AGPL). All rights reserved. · Assam, Northeast India</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+  function closeMenu(){ document.getElementById('navLinks').classList.remove('open'); }
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e)=>{
+      if(e.isIntersecting){
+        const sibs = Array.from(e.target.parentElement.children).filter(c=>c.classList.contains('reveal'));
+        const idx = sibs.indexOf(e.target);
+        e.target.style.transitionDelay = (idx>=0 ? idx*0.08 : 0) + 's';
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  function subscribe(){ const v=document.getElementById('newsEmail'); if(v.value){ v.value=''; v.placeholder='Subscribed ✓'; } }
+</script>
+</body>
+</html>

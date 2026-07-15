@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — Analytica Global</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+  <nav id="nav">
+    <div class="logo">
+      <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA"
+        style="height:46px;width:auto;display:block">
+        <defs>
+          <linearGradient id="anaArrowNav" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#9b6dfb" />
+            <stop offset="1" stop-color="#6526c9" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#1c1c52" stroke-width="6">
+          <ellipse cx="596" cy="50" rx="46" ry="17" />
+          <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)" />
+          <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)" />
+        </g>
+        <circle cx="596" cy="50" r="12" fill="#1c1c52" />
+        <g fill="#1c1c52">
+          <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z" />
+          <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z" />
+          <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z" />
+          <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z" />
+          <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z" />
+          <path d="M580,110 L612,110 L612,230 L580,230 Z" />
+          <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z" />
+          <path fill-rule="evenodd" d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z" />
+        </g>
+        <path fill="url(#anaArrowNav)" fill-rule="evenodd"
+          d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z" />
+      </svg>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" onclick="closeMenu()">Home</a></li>
+      <li><a href="/solutions" onclick="closeMenu()">Solutions</a></li>
+      <li><a href="/carbon-services" onclick="closeMenu()">Carbon Services</a></li>
+      <li><a href="/testing" onclick="closeMenu()">Testing</a></li>
+      <li><a href="/carbon-testing" onclick="closeMenu()">Lab Testing</a></li>
+      <li><a href="/vautic" onclick="closeMenu()">VAUTIC</a></li>
+      <li><a href="/team" class="active" onclick="closeMenu()">Team</a></li>
+      <li><a href="/#contact" class="nav-cta" onclick="closeMenu()">Get in Touch</a></li>
+    </ul>
+    <div class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- SUB-HERO -->
+  <header class="sub-hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Founders &amp; Leadership</span>
+      <h1>Our Team</h1>
+      <p>Meet the minds behind Analytica Global — bringing together expertise in agriculture, environmental science,
+        biotechnology, and carbon finance.</p>
+    </div>
+  </header>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow-dark">Founding Team</span>
+        <h2>The people behind Analytica Global.</h2>
+      </div>
+      <div class="team-grid">
+        <div class="member reveal">
+          <div class="avatar">H<!-- Paste hosted photo URL of Hiranjyoti (Image 2 — navy blazer, glasses) into src -->
+            <img class="avatar-img" alt="Hiranjyoti" src="" onerror="this.remove()">
+          </div>
+          <h4>Hiranjyoti Deka</h4>
+          <div class="role">Co-Founder</div>
+        </div>
+        <div class="member reveal">
+          <div class="avatar">
+            DK<!-- Paste hosted photo URL of Dr. Debajit Kalita (Image 1 — brown checked blazer) into src -->
+            <img class="avatar-img" alt="Dr. Debajit Kalita" src="" onerror="this.remove()">
+          </div>
+          <h4>Dr. Debajit Kalita</h4>
+          <div class="role">Co-Founder</div>
+        </div>
+        <div class="member reveal">
+          <div class="avatar">
+            NH<!-- Paste hosted photo URL of Ms. Nabanita Hazarika (Image 3 — white kurta) into src -->
+            <img class="avatar-img" alt="Ms. Nabanita Hazarika" src="" onerror="this.remove()">
+          </div>
+          <h4>Ms. Nabanita Hazarika</h4>
+          <div class="role">Co-Founder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg viewBox="0 0 825 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ANALYTICA"
+            style="height:44px;width:auto;display:block">
+            <defs>
+              <linearGradient id="anaArrowFoot" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0" stop-color="#a78bfa" />
+                <stop offset="1" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#f7f3ea" stroke-width="6">
+              <ellipse cx="596" cy="50" rx="46" ry="17" />
+              <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(60 596 50)" />
+              <ellipse cx="596" cy="50" rx="46" ry="17" transform="rotate(120 596 50)" />
+            </g>
+            <circle cx="596" cy="50" r="12" fill="#f7f3ea" />
+            <g fill="#f7f3ea">
+              <path fill-rule="evenodd" d="M6,230 L38,110 L62,110 L94,230 Z M26,230 L42,188 L58,188 L74,230 Z" />
+              <path d="M105,230 L105,110 L133,110 L167,185 L167,110 L195,110 L195,230 L167,230 L133,155 L133,230 Z" />
+              <path d="M300,110 L328,110 L328,202 L375,202 L375,230 L300,230 Z" />
+              <path d="M385,110 L415,110 L428,158 L441,110 L470,110 L443,186 L443,230 L413,230 L413,186 Z" />
+              <path d="M485,110 L565,110 L565,138 L539,138 L539,230 L511,230 L511,138 L485,138 Z" />
+              <path d="M580,110 L612,110 L612,230 L580,230 Z" />
+              <path d="M701,110 L625,110 L625,230 L701,230 L701,204 L653,204 L653,136 L701,136 Z" />
+              <path fill-rule="evenodd"
+                d="M725,230 L757,110 L781,110 L813,230 Z M745,230 L761,188 L777,188 L793,230 Z" />
+            </g>
+            <path fill="url(#anaArrowFoot)" fill-rule="evenodd"
+              d="M202,230 L230,150 L214,150 L242,116 L270,150 L254,150 L282,230 Z M226,230 L242,180 L258,230 Z" />
+          </svg>
+        </div>
+        <p>Carbon infrastructure for rural India — measurable, verifiable, community-rooted.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h6>Solutions</h6>
+          <a href="/solutions">Carbon Credit Buyers</a><a href="/solutions">Project Partners</a><a
+            href="/testing">Overview Testing</a><a href="/carbon-testing">Lab &amp; Testing Portal</a><a
+            href="/vautic">VAUTIC Platform</a>
+        </div>
+        <div class="footer-col">
+          <h6>Company</h6>
+          <a href="/#about">About</a><a href="/#why">Why AGPL</a><a href="/team">Team</a><a href="/#contact">Contact</a>
+        </div>
+        <div class="footer-col news-col">
+          <h6>Newsletter</h6>
+          <p>Field notes, project updates and carbon market insights from Northeast India.</p>
+          <div class="news-form"><input type="email" placeholder="Your email" id="newsEmail"><button
+              onclick="subscribe()">Join</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Analytica Global Pvt. Ltd. (AGPL). All rights reserved. · Assam, Northeast India
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const sibs = Array.from(e.target.parentElement.children).filter(c => c.classList.contains('reveal'));
+          const idx = sibs.indexOf(e.target);
+          e.target.style.transitionDelay = (idx >= 0 ? idx * 0.08 : 0) + 's';
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    function subscribe() { const v = document.getElementById('newsEmail'); if (v.value) { v.value = ''; v.placeholder = 'Subscribed ✓'; } }
+  </script>
+</body>
+
+</html>
